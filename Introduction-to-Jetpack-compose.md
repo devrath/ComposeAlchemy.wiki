@@ -72,7 +72,7 @@
 
 #### `Why` is it called `compose`
 * It's called compose because it's based on the composition pattern.
-* Old android UI mechanism is based on `inheritance`
+* Old Android UI mechanism is based on `inheritance`
   * Being based on Interface meaning parent and child is ***`is-a`*** relationship.
   * Whatever the properties that a parent has will be inherited by the child and the child will have additional properties.
 * The `jetpack-compose` on the other hand will be based on `composition`
@@ -81,4 +81,6 @@
   * Meaning to say that `jetpack-compose` is based on composition.
   * Now when you want to add new functionality, you just nest with one more composable.
   * ***`Parent composable holds a reference to children composable, In such way it can take the logic of children composables`*** 
-  * When you need to add a new feature, you just create a composable and add it to the existing parent composable and get the reference of the  added child composable and thus you have reference to the logic of the newly cread feature (i:e - child)
+  * When you need to add a new feature, you just create a composable and add it to the existing parent composable and get the reference of the  added child composable and thus you have reference to the logic of the newly created feature (i:e - child)
+
+#### `Relationship between recomposition, declarative paradigm, and dynamic content`
