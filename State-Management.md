@@ -6,10 +6,10 @@
 
 | `Contents` |
 | ---------- |
-| [`State and recomposition`]() |
-| [`Recomposition in detail`]() |
-| [`State hoisting`]() |
-| [`Using the state in the view-model`]() |
+| [`State and recomposition`](https://github.com/devrath/ComposeAlchemy/wiki/State-Management#state-and-recomposition) |
+| [`Recomposition in detail`](https://github.com/devrath/ComposeAlchemy/wiki/State-Management#recomposition-in-detail) |
+| [`State hoisting`](https://github.com/devrath/ComposeAlchemy/wiki/State-Management#state-hoisting) |
+| [`Using the state in the view-model`](https://github.com/devrath/ComposeAlchemy/wiki/State-Management#using-the-state-in-the-view-model) |
 
 </div>
 
