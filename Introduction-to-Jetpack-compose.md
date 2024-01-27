@@ -8,7 +8,7 @@
 | [`Declarative` and `Reactive` approaches in building the UI]() |
 | [How the `Jetpack-Compose` fits in Android architecture]() |
 | [What `Jetpack Compose` provides]() |
-| [Key features of `J-Compose`]() |
+| [Key features of `J-Compose`](https://github.com/devrath/ComposeAlchemy/wiki/Introduction-to-Jetpack-compose#key-features-of-j-compose) |
 
 
 </div>
