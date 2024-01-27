@@ -11,6 +11,7 @@
 | [Key features of `J-Compose`](https://github.com/devrath/ComposeAlchemy/wiki/Introduction-to-Jetpack-compose#key-features-of-j-compose) |
 | [Why should we use the Jetpack compose](https://github.com/devrath/ComposeAlchemy/wiki/Introduction-to-Jetpack-compose#why-should-we-use-the-jetpack-compose) |
 | [Why is it called compose](https://github.com/devrath/ComposeAlchemy/wiki/Introduction-to-Jetpack-compose#why-is-it-called-compose) |
+| [`Relationship between recomposition, declarative paradigm, and dynamic content`]() |
 
 </div>
 
