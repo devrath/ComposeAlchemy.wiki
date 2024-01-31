@@ -22,6 +22,11 @@ Jetpack Compose is a modern toolkit for creating beautiful UI components. It use
   * Showing a snack bar
   * Navigating to a different screen
 * So the side effect is called in a controlled environment that is aware of the life cycle of composable.
-
+* Also the side effects such as `Updating the DB`, and making the network call` must be kept outside separately from the UI rendering logic to ensure the maintainability of the code.
+* The compose library provides several effects to manage the side effects, by decoupling from the UI logic and executing a coroutine scope.
+ 
+## `Benefits of using Side-Effect?`
+* Separating the non-UI-related operation from UI-related operation, By doing so code remains responsive, and easier to understand and maintain.
+* One of the applications involves logging the analytics operations which could help developers to debug applications in a better way
 
  
