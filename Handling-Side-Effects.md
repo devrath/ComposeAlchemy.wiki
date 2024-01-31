@@ -118,4 +118,62 @@ fun TypeSideEffect(navController: NavHostController) {
   * Fetching Data from a Network
   * Performing Image Processing
   * Updating a Database
+* We can use the `key` field in the composable of `LaunchedState` to prevent/control the composition, Because sometimes the long-running operation might take longer time to execute, and in between, we need to prevent unnecessary composition.
+```kotlin
+@Composable
+fun TypeLaunchedEffect(navController: NavHostController) {
 
+    val isLoaderDisplayed = remember { mutableStateOf(false) }
+    val data = remember { mutableStateOf(listOf<String>()) }
+
+    Column(
+        modifier = Modifier
+            .fillMaxSize()
+            .padding(10.dp),
+        horizontalAlignment = Alignment.CenterHorizontally,
+        verticalArrangement = Arrangement.Center,
+    ) {
+
+        // This side effect is launched only when the boolean value is true(Initially its false)
+        LaunchedEffect(key1 = isLoaderDisplayed.value){
+
+            // Perform a long running operation that takes time
+            data.value = fetchData()
+
+            // Reset to false
+            isLoaderDisplayed.value = false;
+        }
+
+
+        Column(
+            modifier = Modifier.fillMaxSize(),
+            horizontalAlignment = Alignment.CenterHorizontally,
+            verticalArrangement = Arrangement.Center,
+        ) {
+            AppButton(text = "Fetch Data"){
+                isLoaderDisplayed.value = true
+            }
+            if (isLoaderDisplayed.value) {
+                // Show a loading indicator
+                CircularProgressIndicator()
+            } else {
+                // Show the data
+                LazyColumn {
+                    items(data.value.size) { index ->
+                        Text(text = data.value[index])
+                    }
+                }
+            }
+        }
+
+    }
+
+}
+
+// Simulate a network call by suspending the coroutine for 2 seconds
+private suspend fun fetchData(): List<String> {
+    // Simulate a network delay
+    delay(2000)
+    return listOf("Item 1", "Item 2", "Item 3", "Item 4", "Item 5",)
+}
+```
