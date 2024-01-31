@@ -7,8 +7,9 @@
 ```kotlin
 var text by remember{ mutableStateOf("") }
 ```
-* What `Remember` does is, It makes the variable exist over time.
-* What `mutableStateOf` does is, It tells that it can change.
+* What `Remember` does is, It makes the variable exist over time in recompositions.
+* What `mutableStateOf` does is, It tells that it can change and it is like the mutableLiveData but we explicitly do not need to observe it.
+* what `by` does is, It is a delegation property.
 
 ## `State vs Variables`
 * In declarative languages(ex: Compose), State is referred to as something that can change over time.
