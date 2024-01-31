@@ -49,6 +49,7 @@ Jetpack Compose is a modern toolkit for creating beautiful UI components. It use
 | `Contents` |
 | ---------- |
 | [`Side Effect`](https://github.com/devrath/ComposeAlchemy/wiki/Handling-Side-Effects#side-effect) | 
+| [`Launched Effect`](https://github.com/devrath/ComposeAlchemy/wiki/Handling-Side-Effects#side-effect) | 
 
 </div>
 
@@ -107,6 +108,6 @@ fun TypeSideEffect(navController: NavHostController) {
     }
 }
 ```
-
+### `Launched Effect`
 
 
