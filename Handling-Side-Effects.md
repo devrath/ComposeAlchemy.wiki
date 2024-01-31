@@ -48,7 +48,7 @@ Jetpack Compose is a modern toolkit for creating beautiful UI components. It use
 
 | `Contents` |
 | ---------- |
-| [`Side Effect`]() | 
+| [`Side Effect`](https://github.com/devrath/ComposeAlchemy/wiki/Handling-Side-Effects#side-effect) | 
 
 </div>
 
@@ -57,7 +57,6 @@ Jetpack Compose is a modern toolkit for creating beautiful UI components. It use
 * Use cases of side effects are 
   * Handling animation.
   * Interacting with external systems.
-  * 
 
 **Output**
 ```kotlin
