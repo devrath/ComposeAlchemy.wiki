@@ -27,6 +27,7 @@ Jetpack Compose is a modern toolkit for creating beautiful UI components. It use
 * `Example` can be a text that is considered for a `counter composable`, The value of the text can be considered as a state.
 * The composable observes the state and updates the composable based on the value updated on the state.
 * The state and event flow is unidirectional.
+* The use of SideEffect is beneficial when you need to perform actions that are not directly related to the UI rendering but are tied to the state changes in your composable.
 
 
 ## `What is a Side-Effect?`
