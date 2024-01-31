@@ -50,6 +50,7 @@ Jetpack Compose is a modern toolkit for creating beautiful UI components. It use
 | ---------- |
 | [`Side Effect`](https://github.com/devrath/ComposeAlchemy/wiki/Handling-Side-Effects#side-effect) | 
 | [`Launched Effect`](https://github.com/devrath/ComposeAlchemy/wiki/Handling-Side-Effects#launched-effect) | 
+| [`Disposable Effect`]() |
 
 </div>
 
@@ -177,3 +178,4 @@ private suspend fun fetchData(): List<String> {
     return listOf("Item 1", "Item 2", "Item 3", "Item 4", "Item 5",)
 }
 ```
+### `Disposable Effect`
