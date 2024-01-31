@@ -13,4 +13,15 @@ Jetpack Compose is a modern toolkit for creating beautiful UI components. It use
 * A state can be considered a value in a UI component.
 * `Example` can be a text that is considered for a `counter composable`, The value of the text can be considered as a state.
 * The composable observes the state and updates the composable based on the value updated on the state.
-* The state and event flows in unidirection.
+* The state and event flow is unidirectional.
+
+
+## `What is a Side-Effect?`
+* Anything that escapes the scope of the function where it is called that would result in unpredictable re-compositions is called a state.
+* Sometimes We require a state, to handle some scenarios like the below under certain conditions
+  * Showing a snack bar
+  * Navigating to a different screen
+* So the side effect is called in a controlled environment that is aware of the life cycle of composable.
+
+
+ 
