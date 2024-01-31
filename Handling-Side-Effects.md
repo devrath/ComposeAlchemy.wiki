@@ -182,6 +182,11 @@ private suspend fun fetchData(): List<String> {
 * Disposable effect is a composable function that is executed when the composable function is first loaded/rendered and it gets disposed of when the composable is removed from the UI hierarchy.
 * This is useful when some clean-up operations need to be done when the composable is not in the UI hierarchy.
 * Example `listeners` and `animations`.
+* Use cases of this
+  * Adding and removing event listeners
+  * Starting and stopping animations
+  * Bind and unbinding sensor resources such as Camera, LocationManager, etc
+  * Managing database connections
 
 **Output**
 ```kotlin
