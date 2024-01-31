@@ -114,5 +114,8 @@ fun TypeSideEffect(navController: NavHostController) {
 ### `Launched Effect`
 * Launched effect is a composable function, That executes the side-effect in a separate co-routine scope.
 * This effect is useful for executing operations that are long-running and that might take more time to execute such as network calls or animations without blocking the UI thread.
-
+* Use cases for launched effect
+  * Fetching Data from a Network
+  * Performing Image Processing
+  * Updating a Database
 
