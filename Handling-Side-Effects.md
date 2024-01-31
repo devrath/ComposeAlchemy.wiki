@@ -44,6 +44,14 @@ Jetpack Compose is a modern toolkit for creating beautiful UI components. It use
 
 ## `Different side effects`
 
+<div align="center">
+
+| `Contents` |
+| ---------- |
+| [`Side Effect`]() | 
+
+</div>
+
 ### `Side Effect`
 * Side effects are operations that are not directly related to the rendering of UI elements but may have an impact on the application state
 * Use cases of side effects are 
