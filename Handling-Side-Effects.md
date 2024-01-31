@@ -6,9 +6,10 @@ Jetpack Compose is a modern toolkit for creating beautiful UI components. It use
 
 | `Contents` |
 | ---------- |
-| [`What is a State?`]() | 
-| [`What is a Side-Effect?`]() |
-| [`Benefits of using Side-Effect?`]() |
+| [`What is a State?`](https://github.com/devrath/ComposeAlchemy/wiki/Handling-Side-Effects#what-is-a-state) | 
+| [`What is a Side-Effect?`](https://github.com/devrath/ComposeAlchemy/wiki/Handling-Side-Effects#what-is-a-side-effect) |
+| [`Benefits of using Side-Effect?`](https://github.com/devrath/ComposeAlchemy/wiki/Handling-Side-Effects#benefits-of-using-side-effect) |
+| [`Different side effects`]() |
 
 </div>
 
@@ -41,4 +42,4 @@ Jetpack Compose is a modern toolkit for creating beautiful UI components. It use
 * Separating the non-UI-related operation from UI-related operation, By doing so code remains responsive, and easier to understand and maintain.
 * One of the applications involves logging the analytics operations which could help developers to debug applications in a better way
 
- 
+## `Different side effects`
