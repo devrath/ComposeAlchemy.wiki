@@ -2,6 +2,18 @@
 
 Jetpack Compose is a modern toolkit for creating beautiful UI components. It uses a declarative approach for building the UI. It works by `composing` the UI once and `re-composing` it repeatedly again and again. Important things to note here is managing the `state` of the composable here
 
+<div align="center">
+
+| `Contents` |
+| ---------- |
+| [`What is a State?`]() | 
+| [`What is a Side-Effect?`]() |
+| [`Benefits of using Side-Effect?`]() |
+
+</div>
+
+
+
 ## `What is a State?`
 
 <div align="center">
