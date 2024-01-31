@@ -18,3 +18,12 @@ var text by remember{ mutableStateOf("") }
   * Another thing is state in the UI has consequences in the entire view hierarchy 
 
 ## `State`,`MutableState`,`MutableStateOf`
+#### `State`
+* Its read-only value `T`. 
+* It notifies composition and observers when the value changes.
+#### `MutableState`
+* It is an extension of the state.
+* Here we can update the value of the state to a new value.
+* It notifies composition and observers when the value changes.
+#### `MutableStateOf`
+* It is same as `mutableState` but it has a initial value.
