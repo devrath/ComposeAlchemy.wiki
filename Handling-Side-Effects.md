@@ -58,6 +58,9 @@ Jetpack Compose is a modern toolkit for creating beautiful UI components. It use
 * Use cases of side effects are 
   * Handling animation.
   * Interacting with external systems.
+  * Performing One-Time Initialization such as setting up a connection to a Bluetooth device
+  * Loading data from a file
+  * Initializing a library.
 
 **Output**
 ```kotlin
