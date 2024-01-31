@@ -52,6 +52,7 @@ Jetpack Compose is a modern toolkit for creating beautiful UI components. It use
 | [`Side Effect`](https://github.com/devrath/ComposeAlchemy/wiki/Handling-Side-Effects#side-effect) | 
 | [`Launched Effect`](https://github.com/devrath/ComposeAlchemy/wiki/Handling-Side-Effects#launched-effect) | 
 | [`Disposable Effect`](https://github.com/devrath/ComposeAlchemy/wiki/Handling-Side-Effects#disposable-effect) |
+| [`RememberCoroutineScope`](https://github.com/devrath/ComposeAlchemy/wiki/Handling-Side-Effects#disposable-effect) |
 
 </div>
 
@@ -235,3 +236,5 @@ fun TypeDisposableEffect(navController: NavHostController) {
 
 }
 ```
+
+## `Remember Coroutine Scope`
