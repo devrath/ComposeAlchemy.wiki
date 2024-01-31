@@ -40,8 +40,66 @@ Jetpack Compose is a modern toolkit for creating beautiful UI components. It use
  
 ## `Benefits of using Side-Effect?`
 * Separating the non-UI-related operation from UI-related operation, By doing so code remains responsive, and easier to understand and maintain.
-* One of the applications involves logging the analytics operations which could help developers to debug applications in a better way
+* One of the applications involves logging the analytics operations which could help developers debug applications in a better way
 
 ## `Different side effects`
 
 ### `Side Effect`
+* Side effects are operations that are not directly related to the rendering of UI elements but may have an impact on the application state
+* Use cases of side effects are 
+  * Handling animation.
+  * Interacting with external systems.
+  * 
+
+**Output**
+```kotlin
+// Initial composition
+Column composable is composed
+Button composable is composed
+Outer Count is 0
+// Button clicked for the first time 
+Column composable is composed
+Outer Count is 1
+// Button clicked for the second time 
+Column composable is composed
+Outer Count is 2
+```
+
+**Code**
+```kotlin
+@Composable
+fun TypeSideEffect(navController: NavHostController) {
+
+    val count = remember { mutableIntStateOf(0) }
+
+    // Use SideEffect to log the current value of count
+    SideEffect {
+        // Called on every recomposition
+        println("Outer Count is ${count.value}")
+    }
+
+    Column(
+        modifier = Modifier
+            .fillMaxSize()
+            .padding(10.dp),
+        horizontalAlignment = Alignment.CenterHorizontally,
+        verticalArrangement = Arrangement.Center,
+    ) {
+
+        println("Column composable is composed")
+
+        Text(text = "${count.value}")
+
+        Spacer(modifier = Modifier.height(16.dp))
+
+        Button(onClick = { count.value++ }) {
+            println("Button composable is composed")
+            Text(text = "Increase count")
+        }
+
+    }
+}
+```
+
+
+
