@@ -43,3 +43,5 @@ Jetpack Compose is a modern toolkit for creating beautiful UI components. It use
 * One of the applications involves logging the analytics operations which could help developers to debug applications in a better way
 
 ## `Different side effects`
+
+### `Side Effect`
