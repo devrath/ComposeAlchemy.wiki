@@ -1,1 +1,3 @@
 ![1_ydrVd61jD-b9xPBZ4MI-0w (1)](https://github.com/devrath/ComposeAlchemy/assets/1456191/65518e26-6d02-40e4-bd8a-fadf230d0105)
+
+Jetpack Compose is a modern toolkit for creating beautiful UI components. It uses a declarative approach for building the UI. It works by `composing` the UI once and `re-composing` it repeatedly again and again. Important things to note here is managing the `state` of the composable here
