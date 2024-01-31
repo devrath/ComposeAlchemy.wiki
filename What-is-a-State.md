@@ -17,3 +17,4 @@ var text by remember{ mutableStateOf("") }
   * A state in a composable function needs to be remembered so that it can be used across the compositions.
   * Another thing is state in the UI has consequences in the entire view hierarchy 
 
+## `State`,`MutableState`,`MutableStateOf`
