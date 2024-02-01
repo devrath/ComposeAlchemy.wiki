@@ -9,7 +9,7 @@
 * Then from the ViewModel it is passed down to all the composables.
 * This makes testing the composables much easier when we can test all the composables from one place instead of jumping to multiple composables as needed.
 
-### `Example for the stateless composable`
+#### `Example for the stateless composable`
 Here you can see the `CustomButton` relies on the caller to pass the label so thus the state is not kept here in the composable itself instead, the parent passes the label in the hierarchy.
 ```kotlin
 @Composable
@@ -24,7 +24,7 @@ fun CustomButton (
 
 ## `When do you want your composables to be stateful?`
 * Your screen-level composable, One responsible for rendering the entire children's composables is a good candidate for a stateful composable. 
-### `Example for the stateful composable`
+#### `Example for the stateful composable`
 ```kotlin
 @Composable
 fun FlowsDemo (navController: NavHostController) {
