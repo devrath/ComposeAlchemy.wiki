@@ -10,7 +10,7 @@
 * This makes testing the composables much easier when we can test all the composables from one place instead of jumping to multiple composables as needed.
 
 ### `Example for the stateless composable`
-Here you can see the `CustomButton` relies on the caller to pass the label so thus the state is not kept here in the composable itself instead parent passes the label in the hierarchy.
+Here you can see the `CustomButton` relies on the caller to pass the label so thus the state is not kept here in the composable itself instead, the parent passes the label in the hierarchy.
 ```kotlin
 @Composable
 fun CustomButton (
@@ -23,3 +23,4 @@ fun CustomButton (
 ```
 
 ## `When do you want your composables to be stateful?`
+* Your screen-level composable, One responsible for rendering the entire children's composables is a good candidate for a stateful composable. 
