@@ -24,6 +24,7 @@ fun CustomButton (
 
 ## `When do you want your composables to be stateful?`
 * Your screen-level composable, One responsible for rendering the entire children's composables is a good candidate for a stateful composable. 
+### `Example for the stateful composable`
 ```kotlin
 @Composable
 fun FlowsDemo (navController: NavHostController) {
