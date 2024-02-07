@@ -68,20 +68,32 @@ Jetpack Compose is a modern toolkit for creating beautiful UI components. It use
 
 **Output**
 ```kotlin
-// Initial composition
+// <---------------------------- Initial Composition --------------------------------->
 Root composable is composed
-Column composable is composed
+(BLUE) composable is composed
+(GREEN) composable is composed
 Button composable is composed
-Outer Count is 0
-// Button clicked for the first time 
+(RED) composable is composed
+Root Side effect is triggered
+Blue composable Side effect is triggered
+Green composable Side effect is triggered
+Button composable Side effect is triggered
+Red composable Side effect is triggered
+// <----------- Click the button for the first time to update the counter  ----------->
 Root composable is composed
-Column composable is composed
-Outer Count is 1
-// Button clicked for the second time 
-Root composable is composed
-Column composable is composed
-Outer Count is 2
+(BLUE) composable is composed
+(GREEN) composable is composed
+(RED) composable is composed
+Root Side effect is triggered
+Blue composable Side effect is triggered
+Green composable Side effect is triggered
+Red composable Side effect is triggered
 ```
+
+**Demo**
+<div align="center">
+  <img src="https://github.com/devrath/ComposeAlchemy/assets/1456191/f3f07189-5de3-40c7-852c-4db44a51b0c9" width="150" height="300">
+</div>
 
 **Code**
 ```kotlin
@@ -93,31 +105,78 @@ fun TypeSideEffect(navController: NavHostController) {
     // Use SideEffect to log the current value of count
     SideEffect {
         // Called on every recomposition
-        println("Outer Count is ${count.value}")
+        println("Root Side effect is triggered")
     }
 
     println("Root composable is composed")
 
     Column(
         modifier = Modifier
+            .background(color = Color.Blue)
             .fillMaxSize()
-            .padding(10.dp),
-        horizontalAlignment = Alignment.CenterHorizontally,
-        verticalArrangement = Arrangement.Center,
+            .padding(30.dp)
     ) {
 
-        println("Column composable is composed")
+        println("(BLUE) composable is composed")
 
-        Text(text = "${count.value}")
-
-        Spacer(modifier = Modifier.height(16.dp))
-
-        Button(onClick = { count.value++ }) {
-            println("Button composable is composed")
-            Text(text = "Increase count")
+        SideEffect {
+            // Called on every recomposition
+            println("Blue composable Side effect is triggered")
         }
 
+        Column(
+            modifier = Modifier
+                .weight(1f).fillMaxWidth()
+                .height(100.dp)
+                .background(Color.Green),
+            verticalArrangement = Arrangement.Center,
+            horizontalAlignment = Alignment.CenterHorizontally
+        ) {
+
+            println("(GREEN) composable is composed")
+
+            SideEffect {
+                // Called on every recomposition
+                println("Green composable Side effect is triggered")
+            }
+
+            Text(
+                text = "${count.value}",
+                color = Color.Magenta,
+                fontSize = 38.sp
+            )
+
+            Spacer(modifier = Modifier.height(40.dp))
+
+            Button(onClick = { count.value++ }) {
+                println("Button composable is composed")
+                Text(text = "Increase count")
+
+                SideEffect {
+                    // Called on every recomposition
+                    println("Button composable Side effect is triggered")
+                }
+            }
+        }
+
+        Column(
+            modifier = Modifier
+                .weight(1f).fillMaxWidth()
+                .height(100.dp)
+                .background(Color.Red),
+            verticalArrangement = Arrangement.Center,
+            horizontalAlignment = Alignment.CenterHorizontally
+        ) {
+
+            println("(RED) composable is composed")
+
+            SideEffect {
+                // Called on every recomposition
+                println("Red composable Side effect is triggered")
+            }
+        }
     }
+
 }
 ```
 ### `Launched Effect`
