@@ -69,13 +69,16 @@ Jetpack Compose is a modern toolkit for creating beautiful UI components. It use
 **Output**
 ```kotlin
 // Initial composition
+Root composable is composed
 Column composable is composed
 Button composable is composed
 Outer Count is 0
 // Button clicked for the first time 
+Root composable is composed
 Column composable is composed
 Outer Count is 1
 // Button clicked for the second time 
+Root composable is composed
 Column composable is composed
 Outer Count is 2
 ```
@@ -92,6 +95,8 @@ fun TypeSideEffect(navController: NavHostController) {
         // Called on every recomposition
         println("Outer Count is ${count.value}")
     }
+
+    println("Root composable is composed")
 
     Column(
         modifier = Modifier
