@@ -185,6 +185,7 @@ fun TypeSideEffect(navController: NavHostController) {
 }
 ```
 ### `Launched Effect`
+**Observation**
 * Launched effect is a composable function, That executes the side-effect in a separate co-routine scope.
 * This effect is useful for executing operations that are long-running and that might take more time to execute such as network calls or animations without blocking the UI thread.
 * Use cases for launched effect
@@ -192,6 +193,34 @@ fun TypeSideEffect(navController: NavHostController) {
   * Performing Image Processing
   * Updating a Database
 * We can use the `key` field in the composable of `LaunchedState` to prevent/control the composition, Because sometimes the long-running operation might take longer time to execute, and in between, we need to prevent unnecessary composition.
+
+**output**
+```kotlin
+// <----------- Initially when the composable is composed for the first time  ----------->
+Root composable is composed
+Column composable is composed
+Column composable (parent of button) is composed
+List is displayed
+LaunchedEffect is invoked :--> Before fetching the data
+LaunchedEffect is invoked :--> After fetching the data
+// <----------- When we clicked the button to fetch data again  ----------->
+Button click invoked
+Root composable is composed
+Column composable is composed
+Column composable (parent of button) is composed
+Loader is shown
+LaunchedEffect is invoked :--> Before fetching the data
+LaunchedEffect is invoked :--> After fetching the data
+Root composable is composed
+Column composable is composed
+Column composable (parent of button) is composed
+List is displayed
+LaunchedEffect is invoked :--> Before fetching the data
+LaunchedEffect is invoked :--> After fetching the data
+```
+
+
+
 ```kotlin
 @Composable
 fun TypeLaunchedEffect(navController: NavHostController) {
