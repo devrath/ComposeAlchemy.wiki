@@ -42,6 +42,12 @@ Jetpack Compose is a modern toolkit for creating beautiful UI components. It use
 * Separating the non-UI-related operation from UI-related operation, By doing so code remains responsive, and easier to understand and maintain.
 * One of the applications involves logging the analytics operations which could help developers debug applications in a better way
 * The use of SideEffect is beneficial when you need to perform actions that are not directly related to the UI rendering but are tied to the state changes in your composable.
+* Use cases of side effects are 
+  * Handling animation.
+  * Interacting with external systems.
+  * Performing One-Time Initialization such as setting up a connection to a Bluetooth device
+  * Loading data from a file
+  * Initializing a library.
 
 ## `Different side effects`
 
@@ -58,12 +64,7 @@ Jetpack Compose is a modern toolkit for creating beautiful UI components. It use
 
 ### `Side Effect`
 * Side effects are operations that are not directly related to the rendering of UI elements but may have an impact on the application state
-* Use cases of side effects are 
-  * Handling animation.
-  * Interacting with external systems.
-  * Performing One-Time Initialization such as setting up a connection to a Bluetooth device
-  * Loading data from a file
-  * Initializing a library.
+
 
 **Output**
 ```kotlin
