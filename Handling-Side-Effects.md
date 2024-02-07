@@ -199,6 +199,8 @@ fun TypeLaunchedEffect(navController: NavHostController) {
     val isLoaderDisplayed = remember { mutableStateOf(false) }
     val data = remember { mutableStateOf(listOf<String>()) }
 
+    println("Root composable is composed")
+
     Column(
         modifier = Modifier
             .fillMaxSize()
@@ -207,11 +209,18 @@ fun TypeLaunchedEffect(navController: NavHostController) {
         verticalArrangement = Arrangement.Center,
     ) {
 
+        println("Column composable is composed")
+
+
         // This side effect is launched only when the boolean value is true(Initially its false)
         LaunchedEffect(key1 = isLoaderDisplayed.value){
 
+            println("LaunchedEffect is invoked :--> Before fetching the data")
+
             // Perform a long running operation that takes time
             data.value = fetchData()
+
+            println("LaunchedEffect is invoked :--> After fetching the data")
 
             // Reset to false
             isLoaderDisplayed.value = false;
@@ -223,12 +232,18 @@ fun TypeLaunchedEffect(navController: NavHostController) {
             horizontalAlignment = Alignment.CenterHorizontally,
             verticalArrangement = Arrangement.Center,
         ) {
+
+            println("Column composable (parent of button) is composed")
+
             AppButton(text = "Fetch Data"){
                 isLoaderDisplayed.value = true
+                println("Button click invoked")
             }
             if (isLoaderDisplayed.value) {
                 // Show a loading indicator
                 CircularProgressIndicator()
+
+                println("Loader is shown")
             } else {
                 // Show the data
                 LazyColumn {
@@ -236,6 +251,7 @@ fun TypeLaunchedEffect(navController: NavHostController) {
                         Text(text = data.value[index])
                     }
                 }
+                println("List is displayed")
             }
         }
 
