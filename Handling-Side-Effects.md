@@ -65,6 +65,10 @@ Jetpack Compose is a modern toolkit for creating beautiful UI components. It use
 ### `Side Effect`
 * Side effects are operations that are not directly related to the rendering of UI elements but may have an impact on the application state
 
+**Demo**
+<div align="center">
+  <img src="https://github.com/devrath/ComposeAlchemy/assets/1456191/f3f07189-5de3-40c7-852c-4db44a51b0c9" width="150" height="300">
+</div>
 
 **Output**
 ```kotlin
@@ -89,11 +93,6 @@ Blue composable Side effect is triggered
 Green composable Side effect is triggered
 Red composable Side effect is triggered
 ```
-
-**Demo**
-<div align="center">
-  <img src="https://github.com/devrath/ComposeAlchemy/assets/1456191/f3f07189-5de3-40c7-852c-4db44a51b0c9" width="150" height="300">
-</div>
 
 **Code**
 ```kotlin
