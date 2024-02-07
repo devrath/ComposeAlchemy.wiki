@@ -70,6 +70,12 @@ Jetpack Compose is a modern toolkit for creating beautiful UI components. It use
   <img src="https://github.com/devrath/ComposeAlchemy/assets/1456191/f3f07189-5de3-40c7-852c-4db44a51b0c9" width="150" height="300">
 </div>
 
+**Observation**
+* Note that the `side-effect` of a composable is triggered when its enclosed composable is composed. 
+* You can observe that when on click of a button we update the state, All other composables are re-composed but the button composable is not recomposed so the side-effect of the composable is not composed. 
+* An interesting observation here is how the composition occurs top composable is composed then the children.
+* Also all the composables are composed and then the side-effect is triggered on the order of composition. 
+
 **Output**
 ```kotlin
 // <---------------------------- Initial Composition --------------------------------->
