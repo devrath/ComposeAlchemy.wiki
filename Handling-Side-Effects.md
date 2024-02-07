@@ -185,6 +185,12 @@ fun TypeSideEffect(navController: NavHostController) {
 }
 ```
 ### `Launched Effect`
+
+**Demo**
+<div align="center">
+  <img src="https://github.com/devrath/ComposeAlchemy/assets/1456191/427617e2-c0af-4f1d-a419-9e7e09926deb" width="150" height="300">
+</div>
+
 **Observation**
 * Launched effect is a composable function, That executes the side-effect in a separate co-routine scope.
 * This effect is useful for executing operations that are long-running and that might take more time to execute such as network calls or animations without blocking the UI thread.
