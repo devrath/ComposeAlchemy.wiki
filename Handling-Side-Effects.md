@@ -202,24 +202,30 @@ Column composable is composed
 Column composable (parent of button) is composed
 List is displayed
 LaunchedEffect is invoked :--> Before fetching the data
+Before calling API
+Root composable is composed
+Column composable is composed
+Column composable (parent of button) is composed
+Loader is shown
+Inside API call
+After calling API
 LaunchedEffect is invoked :--> After fetching the data
+Root composable is composed
+Column composable is composed
+Column composable (parent of button) is composed
+List is displayed
 // <----------- When we clicked the button to fetch data again  ----------->
 Button click invoked
 Root composable is composed
 Column composable is composed
 Column composable (parent of button) is composed
 Loader is shown
-LaunchedEffect is invoked :--> Before fetching the data
-LaunchedEffect is invoked :--> After fetching the data
+Inside API call
 Root composable is composed
 Column composable is composed
 Column composable (parent of button) is composed
 List is displayed
-LaunchedEffect is invoked :--> Before fetching the data
-LaunchedEffect is invoked :--> After fetching the data
 ```
-
-
 
 ```kotlin
 @Composable
