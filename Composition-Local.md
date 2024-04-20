@@ -16,6 +16,15 @@
 * Now we can make it such a way that this object is available to any composable in the UI tree of a subset of it.
 
 
+## `Some composition locals examples`
+* To get the context in a composable
+```kotlin
+val context = LocalContext.current
+```
+* Dismissing the keyboard
+```kotlin
+val keyboardController = LocalSoftwareKeyboardController.current
+```
 
 
 
