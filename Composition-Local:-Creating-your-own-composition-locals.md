@@ -174,3 +174,5 @@ Column {
   }
 }
 ```
+
+### `compositionLocalOf()`
