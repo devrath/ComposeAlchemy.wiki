@@ -15,7 +15,7 @@ Depending on the use case and the frequency of data changes
 * Several composables might use the `navController` but passing the `navController` in the hierarchy in several places might become inconvenient especially if multiple places there are many navigations happen.
 
 #### `Example implementations of staticCompositionLocalOf`
-* [`Providing values to the composition local: Example usage of NavController`]()
+* [`Providing values to the composition local: Example usage of NavController`](https://github.com/devrath/ComposeAlchemy/wiki/Composition-Local:-Creating-your-own-composition-locals#providing-values-to-the-composition-local-example-usage-of-navcontroller)
 * [`Using custom composition local: Example usage of NavController`]()
 
 #### `Providing values to the composition local: Example usage of NavController`
