@@ -16,7 +16,7 @@ Depending on the use case and the frequency of data changes
 
 #### `Example implementations of staticCompositionLocalOf`
 * [`Providing values to the composition local: Example usage of NavController`](https://github.com/devrath/ComposeAlchemy/wiki/Composition-Local:-Creating-your-own-composition-locals#providing-values-to-the-composition-local-example-usage-of-navcontroller)
-* [`Using custom composition local: Example usage of NavController`](https://github.com/devrath/ComposeAlchemy/wiki/Composition-Local:-Creating-your-own-composition-locals#using-custom-composition-local-example-usage-of-navcontroller)
+* [`Using custom composition local: Example with a custom theme`](https://github.com/devrath/ComposeAlchemy/wiki/Composition-Local:-Creating-your-own-composition-locals#using-custom-composition-local-example-usage-of-navcontroller)
 
 #### `Providing values to the composition local: Example usage of NavController`
 **CompositionLocals.kt**
@@ -73,6 +73,6 @@ fun BookListScreen(
 }
 ```
 
-#### `Using custom composition local: Example usage of NavController`
+#### `Using custom composition local: Example with a custom theme`
 
 
