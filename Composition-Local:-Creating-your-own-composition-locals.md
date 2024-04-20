@@ -14,6 +14,8 @@ Depending on the use case and the frequency of data changes
 * A good place to use it is a `navController` in the app. 
 * Several composables might use the `navController` but passing the `navController` in the hierarchy in several places might become inconvenient especially if multiple places there are many navigations happen.
 
+
+#### `Providing values to the composition local: Example usage of NavController`
 **CompositionLocals.kt**
 ```kotlin
 val LocalNavigationProvider = staticCompositionLocalOf<NavHostController> { error("No navigation host controller provided.") }
