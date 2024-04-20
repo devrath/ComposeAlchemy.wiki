@@ -69,3 +69,5 @@ fun BookListScreen(
   FloatingActionButton(onClick = { navigationController.navigate("search") }) { ... }
 }
 ```
+
+#### `Using custom composition local: Example usage of NavController`
