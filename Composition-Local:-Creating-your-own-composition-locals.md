@@ -6,7 +6,7 @@ Sometimes you need to implement your composition locally.
 ## `Different ways of providing composition locals`
 Depending on the use case and the frequency of data changes
 * [`staticCompositionLocalOf()`](https://github.com/devrath/ComposeAlchemy/wiki/Composition-Local:-Creating-your-own-composition-locals#staticcompositionlocalof)
-* [`compositionLocalOf()`]()
+* [`compositionLocalOf()`](https://github.com/devrath/ComposeAlchemy/wiki/Composition-Local:-Creating-your-own-composition-locals#compositionlocalof)
 
 ### `staticCompositionLocalOf()`
 * When we use this, Any change in the `composition-local` will cause the entire UI to be re-drawn.
