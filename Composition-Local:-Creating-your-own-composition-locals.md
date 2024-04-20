@@ -75,4 +75,102 @@ fun BookListScreen(
 
 #### `Using custom composition local: Example with a custom theme`
 
+* Define your custom colors
+**Colors.kt**
+```kotlin
+data class MyReadingColors(
+  val primary100: Color = Color(0xFF108575),
+  val primary90: Color = Color(0xFF22AE9A),
+  val primary10: Color = Color(0xFFCDFDEE)
+)
+```
+* Define your custom fonts and add them to `textstyle` variables
+**Type.kt**
+```kotlin
+val ubuntuLight = FontFamily(
+  Font(resId = R.font.ubuntu_light, style = FontStyle.Normal)
+)
 
+val ubuntuRegular = FontFamily(
+  Font(resId = R.font.ubuntu_regular, style = FontStyle.Normal)
+)
+
+data class MyReadingTypography(
+  val H5: TextStyle = TextStyle(
+    fontFamily = ubuntuRegular,
+    fontSize = 20.sp,
+    lineHeight = 22.sp,
+    fontWeight = FontWeight.Normal
+  ),
+  val subtitle: TextStyle = TextStyle(
+    fontFamily = ubuntuLight,
+    fontSize = 16.sp,
+    lineHeight = 20.sp,
+    fontWeight = FontWeight.Normal
+  )
+)
+```
+* Define it in our composition locals file. One holds the `custom-colors` and another holds `custom-theme`
+**CompositionLocals.kt**
+```kotlin
+val LocalColorsProvider = staticCompositionLocalOf { MyReadingColors() }
+val LocalTypographyProvider = staticCompositionLocalOf { MyReadingTypography() }
+```
+* Define the local provider in the Theme file
+**Theme.kt**
+```kotlin
+// Create the object MyReadingTheme that holds two style-related variables.
+object MyReadingTheme {
+  // Add the colors variable of type MyReadingColors.
+  val colors: MyReadingColors
+  // Create a custom getter for colors. This method provides the current value of your LocalColorsProvider.
+  @Composable
+  get() = LocalColorsProvider.current
+  // Add the typography variable of type MyReadingTypography.
+  val typography: MyReadingTypography
+  // Add a custom getter for typography. This method provides the current value of your LocalTypographyProvider.
+  @Composable
+  get() = LocalTypographyProvider.current
+}
+```
+* Now access the colors and topography as below 
+```kotlin
+@Composable
+fun ToReadListTheme(content: @Composable () -> Unit) {
+  CompositionLocalProvider(
+    LocalColorsProvider provides MyReadingColors(),
+    LocalTypographyProvider provides MyReadingTypography()
+  ) {
+    MaterialTheme(
+      colors = lightColors(
+        primary = MyReadingTheme.colors.primary100,
+        primaryVariant = MyReadingTheme.colors.primary90,
+        secondary = MyReadingTheme.colors.secondary100,
+        secondaryVariant = MyReadingTheme.colors.secondary90
+      ),
+      content = content
+    )
+  }
+}
+```
+* Use it in composable
+```kotlin
+Column {
+  Text(text = book.title, style = MyReadingTheme.typography.H5)
+  Spacer(modifier = Modifier.height(4.dp))
+  Text(text = book.author, style = MyReadingTheme.typography.subtitle)
+  Spacer(modifier = Modifier.height(4.dp))
+
+  if (showAddToList) {
+    Button(
+      onClick = {
+        onAddToList(book)
+        Toast.makeText(context, "Added to list", Toast.LENGTH_SHORT).show()
+      },
+      modifier = Modifier.fillMaxWidth()
+    ) {
+      Text(text = "Add to List")
+    }
+  }
+}
+```
