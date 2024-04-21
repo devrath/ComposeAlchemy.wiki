@@ -176,3 +176,33 @@ Column {
 ```
 
 ### `compositionLocalOf()`
+* Contrary to `staticCompositionLocalOf()`, The `compositionLocalOf()` will only invalidate the composables that read its current value.
+* It is tempting to use `compositionLocalOf` in all places but good practice is 
+  * You can provide a value through CompositionLocal when the value is a UI tree-wide value. 
+  * The `staticCompositionLocalOf` is theme-related values and paddings you implemented in the previous sections can be used by all composables, a subset, and even several composables at once. 
+  * You need to provide a good default value, or as you learned, throw an error if you forget to provide a default value.
+* Add the data class in the Theme.kt file 
+**Theme.kt**
+```kotlin
+data class MyReadingPaddings(
+  val small: Dp,
+  val medium: Dp
+)
+```
+* Next add the `compositionlocal` in our `CompositionLocals.kt` file. Also we have already provided the default value.
+```kotlin
+val LocalPaddings = compositionLocalOf { MyReadingPaddings(small = 8.dp, medium = 16.dp) }
+```
+* Below is how it is being used
+```kotlin
+Card(
+  modifier = modifier
+    .fillMaxWidth()
+    .padding(all = LocalPaddings.current.small),
+  elevation = 12.dp,
+  shape = RoundedCornerShape(size = 11.dp)
+) {
+  // Other content
+}
+
+```
