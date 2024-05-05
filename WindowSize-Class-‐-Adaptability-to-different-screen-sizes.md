@@ -24,11 +24,23 @@ The window size class categorizes the types as
 * The availability of width is more prominent than the height.
 * So, the available width is more important than the height.
 
-# `Gradle`
+# `Implementation`
+
+#### `Step-1`:`Add the gradle lines`
 ```gradle
 implementation(platform("androidx.compose:compose-bom:2023.08.00"))
 implementation("androidx.compose.material3:material3-window-size-class")
 ```
+#### `Step-2`:`Modifiy the set content block`
 
+```kotlin
+setContent {
+   MyTheme {
+       val windowSize = calculateWindowSizeClass(this)
+       // Passthis window-size to your composables
+       OurComposable(windowSize)
+   }
+}     
+```
 
 
