@@ -32,7 +32,7 @@ implementation(platform("androidx.compose:compose-bom:2023.08.00"))
 implementation("androidx.compose.material3:material3-window-size-class")
 ```
 #### `Step-2`:`Modifiy the set content block`
-
+The variable needs to be passed in composable so that it can be used throughout the application.
 ```kotlin
 setContent {
    MyTheme {
