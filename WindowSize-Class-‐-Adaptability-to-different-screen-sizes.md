@@ -1,1 +1,21 @@
-.
+# `Overview`
+* Various screen displays in Android are becoming more and more important.
+* In the earlier days handling the vast variety of devices with different sizes in Android was very challenging. 
+* Now in Android, the area is expanded to more things such as `TV`, `FOLDABLES`, `DESKTOP` and any device imaginable
+* Also the device must adapt and be responsive to things like `ORIENTATION`, `SIZES`, and other form factors.
+
+# `How the Screens are Categorized`
+The window size class categorize the types as
+* `Compact`
+* `Medium`
+* `Expanded`
+
+<div align="center">
+
+![0_TfCECrHpqL_6D4vK](https://github.com/devrath/ComposeAlchemy/assets/1456191/3720f2fc-39c9-4701-8cb9-8d67c075ef24)
+
+</div>
+
+
+
+
