@@ -5,7 +5,7 @@
 * Also the device must adapt and be responsive to things like `ORIENTATION`, `SIZES`, and other form factors.
 
 # `How the Screens are Categorized`
-The window size class categorize the types as
+The window size class categorizes the types as
 * `Compact`
 * `Medium`
 * `Expanded`
@@ -16,6 +16,19 @@ The window size class categorize the types as
 
 </div>
 
+* `Width` and `Height` are calculated separately.
+* At any given time there are two types of device sizes, We refer to them as `portrait` and `landscape`.
+ 
+# `Importance of width`
+* At any given time we have the ability of vertical-scrolling.
+* The availability of width is more prominent than the height.
+* So, the available width is more important than the height.
+
+# `Gradle`
+```gradle
+implementation(platform("androidx.compose:compose-bom:2023.08.00"))
+implementation("androidx.compose.material3:material3-window-size-class")
+```
 
 
 
