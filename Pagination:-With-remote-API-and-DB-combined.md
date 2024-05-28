@@ -7,6 +7,7 @@
 
 ## `Visualizing how the tables are used`
 <img width="663" alt="Screenshot 2024-05-28 at 7 14 24 PM" src="https://github.com/devrath/ComposeAlchemy/assets/1456191/fb95dd82-d69e-4785-9be3-e2c6497c5a6d">
+
 * As seen in the image observe there would be two tables 
 * The first table is used to store the data & second table is used to store the corresponding keys for each data from the first table.
 * See the first table has 3 pages represented by three colors, Now we know that each row has a unique identifier key.
