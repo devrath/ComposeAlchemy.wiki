@@ -42,5 +42,110 @@ setContent {
    }
 }     
 ```
+# `Using the custom dimension for each screen that adapt to screen sizes`
 
+**Define the dimensions**
+```kotlin
+@Immutable
+open class RunTracerDimens {
+    open val margin: Dp = SpacingScale.dp0
+    object SpacingScale {
+        val dp0 = 0.dp
+        val dp1 = 1.dp
+        val dp2 = 2.dp
+        // ---> More as needed
+    }
+}
+
+class RunTracerDimensMedium : RunTracerDimens() {
+    override val margin: Dp = SpacingScale.dp1
+}
+
+class RunTracerDimensExpanded : RunTracerDimens() {
+    override val margin: Dp = SpacingScale.dp2
+}
+``` 
+**Define the screen-wise dimensions for adapting screens**
+```kotlin
+open class IntroScreenDimen {
+    open val logoBrandNameSpacing: Dp = RunTracerDimens.SpacingScale.dp12
+}
+
+class IntroScreenDimenMedium : IntroScreenDimen() {
+    override val logoBrandNameSpacing: Dp = RunTracerDimens.SpacingScale.dp14
+}
+
+class IntroScreenDimenExpanded : IntroScreenDimen() {
+    override val logoBrandNameSpacing: Dp = RunTracerDimens.SpacingScale.dp16
+}
+```
+**Define a class that creates object of the above classes**
+```kotlin
+class CustomDimens(
+    val app: RunTracerDimens,
+    val introScreenDimen: IntroScreenDimen,
+) {
+    companion object {
+        internal fun createLiskovDimenCompact(): CustomDimens {
+            return CustomDimens(
+                app = RunTracerDimens(),
+                introScreenDimen = IntroScreenDimen()
+            )
+        }
+
+        private fun createLiskovDimenMedium(): CustomDimens {
+            return CustomDimens(
+                app = RunTracerDimensMedium(),
+                introScreenDimen = IntroScreenDimenMedium()
+            )
+        }
+
+        private fun createLiskovDimenExpanded(): CustomDimens {
+            return CustomDimens(
+                app = RunTracerDimensExpanded(),
+                introScreenDimen = IntroScreenDimenMedium()
+            )
+        }
+
+        fun createCustomDimenByWindowSize(windowClassSize: WindowSizeClass?): CustomDimens {
+            return when (windowClassSize?.widthSizeClass) {
+                WindowWidthSizeClass.Compact -> createLiskovDimenCompact()
+                WindowWidthSizeClass.Medium -> createLiskovDimenMedium()
+                WindowWidthSizeClass.Expanded -> createLiskovDimenExpanded()
+                else -> createLiskovDimenCompact()
+            }
+        }
+    }
+}
+
+internal val LocalCustomDimens =
+    staticCompositionLocalOf { CustomDimens.createLiskovDimenCompact() }
+```
+**Define the CustomDimens in your theme class as object to access it throughout the project**
+```kotlin
+@Composable
+fun RunTracerTheme(
+    // Flag to determine the dark/light theme
+    isDarkTheme: Boolean = isSystemInDarkTheme(),
+    // Window Size class to determine the screen size
+    windowClassSize: WindowSizeClass? = loadLocalWindowSizeClass(),
+    // Dynamic color is available on Android 12+
+    dynamicColor: Boolean = true,
+    // Parent most top level composable
+    content: @Composable () -> Unit
+) {
+   
+}
+
+object RunTracerTheme {
+    val dimen: CustomDimens
+        @Composable
+        @ReadOnlyComposable
+        get() = LocalCustomDimens.current
+}
+```
+**Usage**
+```kotlin
+Spacer(modifier = Modifier.height(RunTracerTheme.dimen.introScreenDimen.logoBrandNameSpacing))
+```
 
