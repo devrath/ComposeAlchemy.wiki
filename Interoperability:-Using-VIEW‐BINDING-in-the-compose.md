@@ -1,5 +1,9 @@
+_**Dependency**_
+```kotlin
+    implementation("androidx.compose.ui:ui-viewbinding:1.6.8")
+```
 
-
+_**Composable**_
 ```kotlin
 @Composable
 fun ViewsInComposeDemo(navController: NavHostController) {
@@ -21,4 +25,18 @@ fun ViewsInComposeDemo(navController: NavHostController) {
     }
 
 }
+```
+_**XML-VIEW**_
+```xml
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:orientation="vertical"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent">
+    <Button
+        android:id="@+id/demoButtonId"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="Demo Button"/>
+</LinearLayout>
 ```
