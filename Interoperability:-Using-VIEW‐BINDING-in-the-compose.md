@@ -1,6 +1,6 @@
 _**Dependency**_
 ```kotlin
-    implementation("androidx.compose.ui:ui-viewbinding:1.6.8")
+implementation("androidx.compose.ui:ui-viewbinding:1.6.8")
 ```
 
 _**Composable**_
