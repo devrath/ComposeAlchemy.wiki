@@ -1,6 +1,4 @@
-## `Different renderings of rows and columns`
-
-## Differences Between Rows and Columns in Jetpack Compose
+## `Differences Between Rows and Columns in Jetpack Compose`
 
 | Feature        | Rows                                                                 | Columns                                                                 |
 |----------------|----------------------------------------------------------------------|-------------------------------------------------------------------------|
