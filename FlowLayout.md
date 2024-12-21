@@ -6,7 +6,7 @@
 
 **Code**
 
-```kotlin``
+```kotlin
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
 fun FlowLayoutDemoScreen(modifier: Modifier = Modifier) {
@@ -63,6 +63,4 @@ fun FlowLayoutDemoScreen(modifier: Modifier = Modifier) {
 ```
 
 **Output**
-
-[demo.webm](https://github.com/user-attachments/assets/c7e48f3d-29af-438f-ae52-5c3bca2aba80)
-
+[demo.webm](https://github.com/user-attachments/assets/0b4a1509-9371-4abc-877f-08f2c1cce28f)
