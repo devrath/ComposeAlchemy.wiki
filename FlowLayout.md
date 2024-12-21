@@ -3,6 +3,10 @@
 * They will be pushed to the next row/column if the space is unavailable for a view to be placed.
 * The layout handles automatically of placing the items automatically depending on the space available
 
+### `How is the FlowLayout different compared to LazyList`
+* In the flow layout all the items are drawn at a time.
+* In the lazy list only the visible items are drawn and as we keep scrolling the other items are drawn lazily one after the other.
+
 
 **Code**
 
