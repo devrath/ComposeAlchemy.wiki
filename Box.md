@@ -12,21 +12,40 @@
 @Composable
 fun BoxDemoScreen(modifier: Modifier = Modifier) {
 
-    Box(
-        contentAlignment = Alignment.BottomEnd
+    Column(
+        modifier = Modifier.fillMaxSize(),
+        horizontalAlignment = Alignment.CenterHorizontally,
+        verticalArrangement = Arrangement.Center
     ) {
-        Box(modifier = Modifier
-            .size(100.dp)
-            .background(Color.Cyan))
-        Box(modifier = Modifier
-            .size(50.dp)
-            .background(Color.Magenta))
+        Box(
+            contentAlignment = Alignment.BottomEnd // We can put the alignment in the parent
+        ) {
+            // First Position = Image
+            Image(
+                painter = painterResource(R.drawable.pikachu),
+                contentDescription = "Background Image"
+            )
+            // Second Position = Gradient on top of image
+            Box(
+                modifier = Modifier
+                    .matchParentSize() // Special modifier that matches to the parent content
+                    .background(
+                        // We can add the gradient here
+                        brush = Brush.verticalGradient(
+                            colors = listOf(Color.Transparent, Color.Magenta)
+                        )
+                    )
+            )
+            // Third position = icon on top of both Image and Gradient
+            Icon(
+                modifier = Modifier.align(alignment = Alignment.BottomCenter),// Individually we can add the alignment
+                imageVector = Icons.Default.Star,
+                contentDescription = "Star"
+            )
+        }
     }
-
 }
-
 ```
 
 **Out-put**
-
-<img src="https://github.com/user-attachments/assets/b8bf724b-8c97-4bd3-9dd6-e90f9c74d016" width="300" height="650" />
+<img src="https://github.com/user-attachments/assets/7e00458c-a6c2-404f-8d65-3bfb51dd4094" width="300" height="650" />
