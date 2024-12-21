@@ -1,6 +1,11 @@
+### `Usage`
+* We can use the flow layout to scenarios where the items(views) cannot fill the width of the row/column 
+* They will be pushed to the next row/column if the space is unavailable for a view to be placed.
+* The layout handles automatically of placing the items automatically depending on the space available
 
 
 **Code**
+
 ```kotlin``
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
@@ -58,5 +63,6 @@ fun FlowLayoutDemoScreen(modifier: Modifier = Modifier) {
 ```
 
 **Output**
+
 [demo.webm](https://github.com/user-attachments/assets/c7e48f3d-29af-438f-ae52-5c3bca2aba80)
 
