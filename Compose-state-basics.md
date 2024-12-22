@@ -37,6 +37,7 @@ fun StatesWithPrimitiveDemoScreen(modifier: Modifier = Modifier) {
 ## `Consider a state`
 * State is a value that can change over time also the `appearance` or the position of a composable --> Then it would be compose state.
 * Also we use remember along with a state because the `remember` caches the the value across the recompositions so that the value is not set again and again and when the value is altered the value cached is updated the process is repeated.
+* When you update a state and updating the state causes something else to be modified apart from the UI it is attached to is called `side-effect`
 
 **Code**
 
