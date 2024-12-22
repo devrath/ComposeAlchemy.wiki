@@ -65,4 +65,67 @@ fun StatesWithComposeDemoScreen(modifier: Modifier = Modifier) {
     }
 
 }
-```  
+``` 
+
+## `Consider with a compose state`
+
+**code**
+
+``kotlin
+@Composable
+fun StatesWithComposeDemoScreen(modifier: Modifier = Modifier) {
+
+    var counterState by remember { mutableIntStateOf(0) }
+
+    Scaffold(
+        modifier = Modifier.fillMaxSize()
+    ) { padding ->
+        Box(
+            modifier = Modifier.fillMaxSize().padding(padding),
+            contentAlignment = Alignment.Center
+        ) {
+            Button(
+                onClick = {
+                    counterState++
+                }
+            ) {
+                Text(text = "Current Value -> $counterState")
+            }
+        }
+    }
+
+}
+```
+
+## `Consider with a compose state with side effect`
+* Here notice the side-effect occurs and the count gets infinitely updated and gets appended continuously.
+* How this has happened because note the count mutable state must always be updated from normal lambda and not inside the compose scope
+
+**code**
+
+``kotlin
+ @Composable
+fun StatesWithSideEffectDemoScreen(modifier: Modifier = Modifier) {
+
+    var counterState by remember { mutableIntStateOf(0) }
+
+    Scaffold(
+        modifier = Modifier.fillMaxSize()
+    ) { padding ->
+        Box(
+            modifier = Modifier.fillMaxSize().padding(padding),
+            contentAlignment = Alignment.Center
+        ) {
+            Button(
+                onClick = {
+                    counterState++
+                }
+            ) {
+                counterState++
+                Text(text = "Current Value -> $counterState")
+            }
+        }
+    }
+
+}
+```
