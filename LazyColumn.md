@@ -1,6 +1,6 @@
 ## `Usage`
 * We can use this component to load the list lazily when needed. 
-* In addition the compose provides a way of adding the `sticky items` and any custom items when needed much more flexibly compared to the `recycler-view`.`
+* In addition the compose provides a way of adding the `sticky items` and any custom items when needed much more flexibly compared to the `recycler-view`.
 
 **Code**
 
