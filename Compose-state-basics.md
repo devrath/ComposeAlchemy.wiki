@@ -103,7 +103,7 @@ fun StatesWithComposeDemoScreen(modifier: Modifier = Modifier) {
 
 **code**
 
-``kotlin
+```kotlin
  @Composable
 fun StatesWithSideEffectDemoScreen(modifier: Modifier = Modifier) {
 
