@@ -71,7 +71,7 @@ fun StatesWithComposeDemoScreen(modifier: Modifier = Modifier) {
 
 **code**
 
-``kotlin
+```kotlin
 @Composable
 fun StatesWithComposeDemoScreen(modifier: Modifier = Modifier) {
 
