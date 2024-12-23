@@ -117,7 +117,7 @@ fun StatesWithComposeDemoScreen(modifier: Modifier = Modifier) {
 **code**
 
 ```kotlin
- @Composable
+@Composable
 fun StatesWithSideEffectDemoScreen(modifier: Modifier = Modifier) {
 
     var counterState by remember { mutableIntStateOf(0) }
