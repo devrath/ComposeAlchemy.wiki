@@ -174,4 +174,9 @@ var counterState by rememberSavable { mutableIntStateOf(0) }
 ```
 
 ## `Updating the state reference vs the content of the state`
+* If we just update the content of the state the composables that observe the state are not notified even if the contents of the state change.
+* If we change the reference of the state the recomposition is triggered.
+
+
+
 
