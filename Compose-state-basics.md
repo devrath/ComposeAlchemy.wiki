@@ -152,3 +152,7 @@ fun StatesWithSideEffectDemoScreen(modifier: Modifier = Modifier) {
 * The `remember` is a caching mechanism used to `cache` the variable that is kept the same across re-composition.
 * It is used because the variable is attained by a heavy computation and `cached` and does not need to perform the same operation every time on each re-composition. 
 * When we use the `state` in combination with `remember` always when needed.
+
+```kotlin
+var counterState by remember { mutableIntStateOf(0) }
+```
