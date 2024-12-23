@@ -9,6 +9,7 @@
 | [`Consider with a compose state with side effect`](https://github.com/devrath/ComposeAlchemy/wiki/Compose-state-basics#consider-with-a-compose-state-with-side-effect) |
 | [`Using remember with a state`](https://github.com/devrath/ComposeAlchemy/wiki/Compose-state-basics#using-remember-with-a-state) |
 | [`Using remember & rememberSavable with state`](https://github.com/devrath/ComposeAlchemy/wiki/Compose-state-basics#using-remember--remembersavable-with-state) |
+| [`Updating the state reference vs the content of the state`]() |
 
 
 </div>
@@ -171,3 +172,6 @@ var counterState by remember { mutableIntStateOf(0) }
 ```kotlin
 var counterState by rememberSavable { mutableIntStateOf(0) }
 ```
+
+## `Updating the state reference vs the content of the state`
+
