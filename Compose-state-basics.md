@@ -166,7 +166,7 @@ var counterState by remember { mutableIntStateOf(0) }
 var counterState by remember { mutableIntStateOf(0) }
 ```
 
-* `rememberSavable state` --> Here the state is cached on recomposition and the orientation change.
+* `rememberSavable state` --> Here the state is cached on `recomposition` and the `orientation change` and also across `process-death`.
 
 ```kotlin
 var counterState by rememberSavable { mutableIntStateOf(0) }
