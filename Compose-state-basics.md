@@ -7,6 +7,7 @@
 | [`Consider a state`](https://github.com/devrath/ComposeAlchemy/wiki/Compose-state-basics#consider-a-state) |
 | [`Consider with a compose state`](https://github.com/devrath/ComposeAlchemy/wiki/Compose-state-basics#consider-with-a-compose-state) |
 | [`Consider with a compose state with side effect`](https://github.com/devrath/ComposeAlchemy/wiki/Compose-state-basics#consider-with-a-compose-state-with-side-effect) |
+| [`Using remember with a state`]() |
 
 </div>
 
@@ -141,3 +142,7 @@ fun StatesWithSideEffectDemoScreen(modifier: Modifier = Modifier) {
 
 }
 ```
+
+## `Using remember with a state`
+* The `remember` is a caching mechanism used to `cache` the variable that is kept the same across re-composition.
+* It is used because the variable is attained by a heavy computation and `cached` and does not need to perform the same operation every time on each re-composition. 
