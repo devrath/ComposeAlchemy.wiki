@@ -2,11 +2,11 @@
 
 | `𝙲𝙾𝙽𝚃𝙴𝙽𝚃𝚂` |
 | ---------- |
-| [`What is a state`]() |
-| [`Consider a primitive value as a state`]() |
-| [`Consider a state`]() |
-| [`Consider with a compose state`]() |
-| [`Consider with a compose state with side effect`]() |
+| [`What is a state`](https://github.com/devrath/ComposeAlchemy/wiki/Compose-state-basics#what-is-a-state) |
+| [`Consider a primitive value as a state`](https://github.com/devrath/ComposeAlchemy/wiki/Compose-state-basics#consider-a-primitive-value-as-a-state) |
+| [`Consider a state`](https://github.com/devrath/ComposeAlchemy/wiki/Compose-state-basics#consider-a-state) |
+| [`Consider with a compose state`](https://github.com/devrath/ComposeAlchemy/wiki/Compose-state-basics#consider-with-a-compose-state) |
+| [`Consider with a compose state with side effect`](https://github.com/devrath/ComposeAlchemy/wiki/Compose-state-basics#consider-with-a-compose-state-with-side-effect) |
 
 </div>
 
