@@ -1,3 +1,15 @@
+<div align="center">
+
+| `𝙲𝙾𝙽𝚃𝙴𝙽𝚃𝚂` |
+| ---------- |
+| [`What is a state`]() |
+| [`Consider a primitive value as a state`]() |
+| [`Consider a state`]() |
+| [`Consider with a compose state`]() |
+| [`Consider with a compose state with side effect`]() |
+
+</div>
+
 ## `What is a state`
 * State is something that changes over time. Thus a value that changes over time is called a state 
 * This is not a state ---> ```const val TIME_OUT = 500```
