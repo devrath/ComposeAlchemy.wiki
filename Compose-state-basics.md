@@ -8,6 +8,8 @@
 | [`Consider with a compose state`](https://github.com/devrath/ComposeAlchemy/wiki/Compose-state-basics#consider-with-a-compose-state) |
 | [`Consider with a compose state with side effect`](https://github.com/devrath/ComposeAlchemy/wiki/Compose-state-basics#consider-with-a-compose-state-with-side-effect) |
 | [`Using remember with a state`](https://github.com/devrath/ComposeAlchemy/wiki/Compose-state-basics#using-remember-with-a-state) |
+| [`Using remember & rememberSavable with state`](https://github.com/devrath/ComposeAlchemy/wiki/Compose-state-basics#using-remember-with-a-state) |
+
 
 </div>
 
@@ -156,3 +158,5 @@ fun StatesWithSideEffectDemoScreen(modifier: Modifier = Modifier) {
 ```kotlin
 var counterState by remember { mutableIntStateOf(0) }
 ```
+
+## `Using remember & rememberSavable with state`
