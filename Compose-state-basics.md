@@ -160,3 +160,14 @@ var counterState by remember { mutableIntStateOf(0) }
 ```
 
 ## `Using remember & rememberSavable with state`
+* `remember state` ---------> Here the state is cached on recomposition but not on orientation change since entire composables are re-drawn. 
+
+```kotlin
+var counterState by remember { mutableIntStateOf(0) }
+```
+
+* `rememberSavable state` --> Here the state is cached on recomposition and the orientation change.
+
+```kotlin
+var counterState by rememberSavable { mutableIntStateOf(0) }
+```
