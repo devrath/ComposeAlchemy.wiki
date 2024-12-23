@@ -9,7 +9,7 @@
 | [`Consider with a compose state with side effect`](https://github.com/devrath/ComposeAlchemy/wiki/Compose-state-basics#consider-with-a-compose-state-with-side-effect) |
 | [`Using remember with a state`](https://github.com/devrath/ComposeAlchemy/wiki/Compose-state-basics#using-remember-with-a-state) |
 | [`Using remember & rememberSavable with state`](https://github.com/devrath/ComposeAlchemy/wiki/Compose-state-basics#using-remember--remembersavable-with-state) |
-| [`Updating the state reference vs the content of the state`]() |
+| [`Updating the state reference vs the content of the state`](https://github.com/devrath/ComposeAlchemy/wiki/Compose-state-basics#updating-the-state-reference-vs-the-content-of-the-state) |
 
 
 </div>
