@@ -143,6 +143,11 @@ fun StatesWithSideEffectDemoScreen(modifier: Modifier = Modifier) {
 }
 ```
 
+**Output**
+
+[sideeffect.webm](https://github.com/user-attachments/assets/3ff541f1-2ad0-4883-b4f1-23d1b217006b)
+
+
 ## `Using remember with a state`
 * The `remember` is a caching mechanism used to `cache` the variable that is kept the same across re-composition.
 * It is used because the variable is attained by a heavy computation and `cached` and does not need to perform the same operation every time on each re-composition. 
