@@ -177,6 +177,71 @@ var counterState by rememberSavable { mutableIntStateOf(0) }
 * If we just update the content of the state the composables that observe the state are not notified even if the contents of the state change.
 * If we change the reference of the state the recomposition is triggered.
 
+**code**
+
+```kotlin
+@Composable
+fun UpdatingContentOfStateDemoScreen(modifier: Modifier = Modifier) {
+
+    var updateReference by remember { mutableStateOf(listOf("<-Item->")) }
+    var updateContentOfReference by remember { mutableStateOf(mutableListOf<String>("<-Item->")) }
+
+    Scaffold(
+        modifier = Modifier.fillMaxSize()
+    ) { padding ->
+        Column(
+            modifier = Modifier.fillMaxSize().padding(padding)
+        ) {
+            Column(
+                modifier = Modifier.fillMaxSize().weight(1F).background(color = Color.Cyan)
+            ) {
+
+                Column(
+                    modifier = Modifier.fillMaxSize(),
+                    horizontalAlignment = Alignment.CenterHorizontally,
+                    verticalArrangement = Arrangement.SpaceBetween
+                ) {
+
+                    Text(text = updateReference.toString())
+                    
+                    Button(onClick = {
+                        updateReference = updateReference.plus("<-Item->")
+                    }) {
+                        Text(text = "Update references")
+                    }
+                }
+
+            }
+            Column(
+                modifier = Modifier.fillMaxSize().weight(1F).background(color = Color.DarkGray)
+            ) {
+
+                Column(
+                    modifier = Modifier.fillMaxSize(),
+                    horizontalAlignment = Alignment.CenterHorizontally,
+                    verticalArrangement = Arrangement.SpaceBetween
+                ) {
+
+                    Text(text = updateContentOfReference.toString())
+
+
+                    Button(onClick = {
+                        updateContentOfReference.add("<-Item->")
+                    }) {
+                        Text(text = "Update content of reference")
+                    }
+                }
+
+            }
+        }
+    }
+
+}
+```
+
+**output**
+
+[record.webm](https://github.com/user-attachments/assets/cd8393f4-16fd-4da9-b566-0f5c7484e6e7)
 
 
 
