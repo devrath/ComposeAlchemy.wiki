@@ -3,7 +3,7 @@
 | `𝙲𝙾𝙽𝚃𝙴𝙽𝚃𝚂` |
 | ---------- |
 | [`Stateful & Stateless Composables`](https://github.com/devrath/ComposeAlchemy/wiki/State-Hoisting-&-UDF#stateful--stateless-composables) |
-| [`Why prefer Stateless Composables`]() |
+| [`Why prefer Stateless Composables`](https://github.com/devrath/ComposeAlchemy/wiki/State-Hoisting-&-UDF#why-prefer-stateless-composables) |
 
 
 </div>
@@ -19,3 +19,9 @@
 * If the composable does not contain the state within the confined boundaries of the composable, Then it is called stateless composable.
 
 ## Why prefer Stateless Composables
+* We should not completely go for stateless but we need to pass the state into the composable from outside so that the state is not completely managed inside of the composable.
+* Say we have a counter composable that encloses the state of the counter within the composable.
+* Now say we use the counter composable in our screen and extend its functionality by resetting the composable.
+* This is 🚫 not possible because since we cannot access the state of the composable outside the composable, There is no way to reset it.
+* `Solution`: We need to lift the state outside the composable and alter it outside if needed and when required by passing the state to it.
+* This provides better usability of the composables.
