@@ -4,7 +4,7 @@
 | ---------- |
 | [`Stateful & Stateless Composables`](https://github.com/devrath/ComposeAlchemy/wiki/State-Hoisting-&-UDF#stateful--stateless-composables) |
 | [`Why prefer Stateless Composables`](https://github.com/devrath/ComposeAlchemy/wiki/State-Hoisting-&-UDF#why-prefer-stateless-composables) |
-
+| [`Example for Stateless Composable to handle action and display the state`]() |
 
 </div>
 
@@ -25,3 +25,76 @@
 * This is 🚫 not possible because since we cannot access the state of the composable outside the composable, There is no way to reset it.
 * `Solution`: We need to lift the state outside the composable and alter it outside if needed and when required by passing the state to it.
 * This provides better usability of the composables.
+
+## `Example for Stateless Composable to handle action and display the state`
+* See how the state is hoisted at the parent.
+* Also how the action is delegated to parent and handled at the parent level
+
+**code**
+
+```kotlin
+@Composable
+fun CounterDemoScreen(modifier: Modifier = Modifier) {
+
+    var counterState by remember { mutableIntStateOf(0) }
+
+    Scaffold(
+        modifier = Modifier.fillMaxSize()
+    ) { padding ->
+        Box(
+            modifier = Modifier
+                .fillMaxSize()
+                .padding(padding),
+            contentAlignment = Alignment.Center
+        ) {
+            Column(
+                modifier = Modifier.fillMaxSize(),
+                horizontalAlignment = Alignment.CenterHorizontally,
+                verticalArrangement = Arrangement.Center
+            ) {
+                CounterWidget(
+                    modifier = Modifier.fillMaxWidth(),
+                    counter = counterState,
+                    updateCount = {
+                        counterState++
+                    }
+                )
+                Button(
+                    modifier = Modifier.wrapContentSize(),
+                    onClick = {
+                        counterState = 0
+                    }
+                ) {
+                    Text(text = "Reset")
+                }
+            }
+
+        }
+    }
+
+}
+
+@Composable
+fun CounterWidget(
+    modifier: Modifier = Modifier,
+    counter: Int,
+    updateCount: (Int)-> Unit
+){
+    Box(
+        modifier = modifier
+            .wrapContentSize()
+    ) {
+        Column {
+            Text(text = "Current Value -> $counter")
+            Button(
+                onClick = {
+                    updateCount(counter)
+                }
+            ) {
+                Text(text = "Click to Increment")
+            }
+        }
+    }
+}
+```
+ 
