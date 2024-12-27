@@ -7,7 +7,7 @@
 | [`Getting a reference of view-model in compose the vanilla way`](https://github.com/devrath/ComposeAlchemy/wiki/StateManagement-%E2%80%90-Demo#getting-a-reference-of-view-model-in-compose-the-vanilla-way) |
 | [`Observing the state in the compose UI from view-model`](https://github.com/devrath/ComposeAlchemy/wiki/StateManagement-%E2%80%90-Demo#observing-the-state-in-the-compose-ui-from-view-model) |
 | [`Properly setting the Preview and Route for observing ViewModel state`](https://github.com/devrath/ComposeAlchemy/wiki/StateManagement-%E2%80%90-Demo#properly-setting-the-preview-and-route-for-observing-viewmodel-state) |
-| [`Properly updating the states from User action`]() |
+| [`Properly updating the states from User action`](https://github.com/devrath/ComposeAlchemy/wiki/StateManagement-%E2%80%90-Demo#properly-updating-the-states-from-user-action) |
 
 </div>
 
