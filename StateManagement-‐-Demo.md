@@ -7,6 +7,7 @@
 | [`Getting a reference of view-model in compose the vanilla way`](https://github.com/devrath/ComposeAlchemy/wiki/StateManagement-%E2%80%90-Demo#getting-a-reference-of-view-model-in-compose-the-vanilla-way) |
 | [`Observing the state in the compose UI from view-model`](https://github.com/devrath/ComposeAlchemy/wiki/StateManagement-%E2%80%90-Demo#observing-the-state-in-the-compose-ui-from-view-model) |
 | [`Properly setting the Preview and Route for observing ViewModel state`](https://github.com/devrath/ComposeAlchemy/wiki/StateManagement-%E2%80%90-Demo#properly-setting-the-preview-and-route-for-observing-viewmodel-state) |
+| [`Properly updating the states from User action`]() |
 
 </div>
 
@@ -85,6 +86,132 @@ fun NumberGuessDemoScreen(modifier: Modifier = Modifier) {
 ```
 
 ### `Properly setting the Preview and Route for observing ViewModel state`
+* Observe how the `NumberGuessDemoRoute` is the root element. 
+* It hosts the view model reference in one place.
+* This also is a step toward how to keep the UI as dumb as possible
 
 
+```kotlin
+@Composable
+fun NumberGuessDemoRoute(navController: NavHostController) {
+    val viewModel = viewModel<NumberGuessViewModel>()
+    val state by viewModel.state.collectAsStateWithLifecycle()
+    NumberGuessDemoScreen(
+        data = state,
+        onAction = viewModel::onGuessAction,
+        modifier = Modifier.fillMaxSize()
+    )
+}
 
+@Composable
+fun NumberGuessDemoScreen(
+    modifier: Modifier = Modifier,
+    onAction: (NumberGuessAction) -> Unit,
+    data: NumberGuessState
+) {
+
+}
+
+@Preview(
+    showBackground = true,
+    backgroundColor = 0xFFF
+)
+@Composable
+private fun CurrentScreenPreview() {
+    CodeTheme {
+        NumberGuessDemoScreen(
+            data = NumberGuessState(),
+            onAction = {}
+        )
+    }
+}
+```
+
+
+### `Properly updating the states from User action`
+* Also observe how instead of passing many actions we can use a sealed class and use it as a common action to delegate all the actions bubbling up to the root parent.
+* Finally we delegate to `viewModel::onGuessAction` to view-model.
+
+**Code-UI**
+```kotlin
+@Composable
+fun NumberGuessDemoRoute(navController: NavHostController) {
+    val viewModel = viewModel<NumberGuessViewModel>()
+    val state by viewModel.state.collectAsStateWithLifecycle()
+    NumberGuessDemoScreen(
+        data = state,
+        onAction = viewModel::onGuessAction, // Forwards all the action from the composable to the view model reference
+        modifier = Modifier.fillMaxSize()
+    )
+}
+
+@Composable
+fun NumberGuessDemoScreen(
+    modifier: Modifier = Modifier,
+    onAction: (NumberGuessAction) -> Unit,
+    data: NumberGuessState
+) {
+
+    Column(
+        modifier = modifier,
+        verticalArrangement = Arrangement.Center,
+        horizontalAlignment = Alignment.CenterHorizontally
+    ) {
+        TextField(
+            value = data.numberText,
+            onValueChange = { newText ->
+                onAction(NumberGuessAction.OnNumberTextChange(newText))
+            }
+        )
+    }
+}
+
+@Preview(
+    showBackground = true,
+    backgroundColor = 0xFFF
+)
+@Composable
+private fun CurrentScreenPreview() {
+    CodeTheme {
+        NumberGuessDemoScreen(
+            data = NumberGuessState(),
+            onAction = {}
+        )
+    }
+}
+```
+
+**Code-ViewModel**
+```kotlin
+class NumberGuessViewModel : ViewModel() {
+
+    private val _state = MutableStateFlow(NumberGuessState())
+    val state = _state.asStateFlow()
+
+    fun onGuessAction(action: NumberGuessAction){
+        when(action){
+            is NumberGuessAction.OnGuessClick -> {
+
+            }
+            is NumberGuessAction.OnNumberTextChange -> {
+                _state.update {
+                    it.copy(numberText = action.numberText)
+                }
+            }
+            is NumberGuessAction.OnStartNewGameButtonClick -> {
+
+            }
+        }
+    }
+
+}
+```
+
+**Code-State**
+```kotlin
+sealed interface NumberGuessAction {
+    data object OnGuessClick : NumberGuessAction
+    data class OnNumberTextChange(val numberText: String) : NumberGuessAction
+    data object OnStartNewGameButtonClick: NumberGuessAction
+}
+```
