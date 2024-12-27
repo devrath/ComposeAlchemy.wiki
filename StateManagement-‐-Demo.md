@@ -66,7 +66,7 @@ implementation("androidx.lifecycle:lifecycle-viewmodel-compose:2.8.7")
 @Composable
 fun NumberGuessDemoScreen(modifier: Modifier = Modifier) {
     val viewModel = viewModel<NumberGuessViewModel>()
-    val state = viewModel.state.collectAsStateWithLifecycle()
+    val state by viewModel.state.collectAsStateWithLifecycle()
 }
 ```
 
