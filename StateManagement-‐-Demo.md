@@ -2,11 +2,11 @@
 
 | `𝙲𝙾𝙽𝚃𝙴𝙽𝚃𝚂` |
 | ---------- |
-| [`How to manage the states`]() |
-| [`How to have the states in view-model`]() |
-| [`Getting a reference of view-model in compose the vanilla way`]() |
-| [`Observing the state in the compose UI from view-model`]() |
-| [`Properly setting the Preview and Route for observing ViewModel state`]() |
+| [`How to manage the states`](https://github.com/devrath/ComposeAlchemy/wiki/StateManagement-%E2%80%90-Demo#how-to-manage-the-states) |
+| [`How to have the states in view-model`](https://github.com/devrath/ComposeAlchemy/wiki/StateManagement-%E2%80%90-Demo#how-to-have-the-states-in-view-model) |
+| [`Getting a reference of view-model in compose the vanilla way`](https://github.com/devrath/ComposeAlchemy/wiki/StateManagement-%E2%80%90-Demo#getting-a-reference-of-view-model-in-compose-the-vanilla-way) |
+| [`Observing the state in the compose UI from view-model`](https://github.com/devrath/ComposeAlchemy/wiki/StateManagement-%E2%80%90-Demo#observing-the-state-in-the-compose-ui-from-view-model) |
+| [`Properly setting the Preview and Route for observing ViewModel state`](https://github.com/devrath/ComposeAlchemy/wiki/StateManagement-%E2%80%90-Demo#properly-setting-the-preview-and-route-for-observing-viewmodel-state) |
 
 </div>
 
