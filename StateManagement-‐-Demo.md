@@ -51,6 +51,25 @@ fun NumberGuessDemoScreen(modifier: Modifier = Modifier) {
 ```
 
 
+### `Observing the state in the compose UI from view-model`
+
+**Dependencies**
+```kotlin
+implementation("androidx.lifecycle:lifecycle-runtime-compose:2.8.7")
+implementation("androidx.lifecycle:lifecycle-viewmodel-compose:2.8.7")
+```
+
+* We should always use `collectAsStateWithLifecycle` because the flow is collected with awareness of `fragment`, and `activity` lifecycles.
+* Also it makes sure the the flow is not active when the app is not active in the foreground and is in the background.
+
+```kotlin
+@Composable
+fun NumberGuessDemoScreen(modifier: Modifier = Modifier) {
+    val viewModel = viewModel<NumberGuessViewModel>()
+    val state = viewModel.state.collectAsStateWithLifecycle()
+}
+```
+
 
 
 
