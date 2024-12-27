@@ -1,3 +1,17 @@
+<div align="center">
+
+| `𝙲𝙾𝙽𝚃𝙴𝙽𝚃𝚂` |
+| ---------- |
+| [`How to manage the states`]() |
+| [`How to have the states in view-model`]() |
+| [`Getting a reference of view-model in compose the vanilla way`]() |
+| [`Observing the state in the compose UI from view-model`]() |
+| [`Properly setting the Preview and Route for observing ViewModel state`]() |
+
+</div>
+
+
+
 ### `How to manage the states`
 * Components 
   * `UI` -----------> Reacts to the state changes.
@@ -70,7 +84,7 @@ fun NumberGuessDemoScreen(modifier: Modifier = Modifier) {
 }
 ```
 
-
+### `Properly setting the Preview and Route for observing ViewModel state`
 
 
 
