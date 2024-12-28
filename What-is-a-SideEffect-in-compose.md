@@ -23,5 +23,8 @@ fun NumberGuessDemoScreen() {
 }
 ```
 
+### What are the effect handlers
+* If side effects occur in a compose, There are effect handlers to handle these effects. So they are called `effect handlers`.
+
 
 
