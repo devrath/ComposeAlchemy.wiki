@@ -1,7 +1,61 @@
 ## `About Launched Effect`
+* The launched Effect receives `a key` or a `collection of keys` 
+* The keys are nothing but a compose state.
+* The keys decide when the composable function inside the `Launched Effect` is called again.
+* `Launched Effect` is a composable function but it has no UI.
+* Also the previous scope is cancelled when new is invoked before the previous scope completes.
+
+```kotlin
+LaunchedEffect(counterState) {
+ // This block is a co-routine scope
+ // This is invoked when the compose state changes that is passed as a key
+}
+```
+* Also sometimes we just want to invoke it only once.
+* We can just pass a constant as a key
+```kotlin
+LaunchedEffect(Unit) {
+ // Block of code
+}
+```
 
 
 ## `Practical Demo Sample-1`
+* Observee by clicking the button continuously, The previous block is cancelled and new is executed.
+
+```kotlin
+@Composable
+fun LaunchedEffectDemo2Screen(modifier: Modifier = Modifier) {
+
+    var counterState by remember { mutableIntStateOf(0) }
+    val snackbarHostState = remember { SnackbarHostState() }
+
+    LaunchedEffect(counterState) {
+        if (counterState % 2 == 0) {
+            snackbarHostState.showSnackbar(" $counterState --> It is a even number")
+        }
+    }
+
+    Scaffold(
+        modifier = Modifier.fillMaxSize(),
+        snackbarHost = { SnackbarHost(hostState = snackbarHostState) }
+    ) { padding ->
+        Box(
+            modifier = Modifier
+                .fillMaxSize()
+                .padding(padding),
+            contentAlignment = Alignment.Center
+        ) {
+            Button(
+                onClick = { counterState++ }
+            ) {
+                Text(text = "Current Value -> $counterState")
+            }
+        }
+    }
+
+}
+```
 
 
 ## `Practical Demo Sample-2`
