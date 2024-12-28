@@ -7,5 +7,21 @@
 | <img width="589" alt="Screenshot 2024-12-28 at 10 08 31 AM" src="https://github.com/user-attachments/assets/efa31173-3925-4133-8ede-7254e0967012" /> | <img width="603" alt="Screenshot 2024-12-28 at 10 08 25 AM" src="https://github.com/user-attachments/assets/803b6787-a3b6-4142-8c70-aa2b6c22d9d1" /> |
 
 
+* Another example of side effect 
+```kotlin
+@Composable
+fun NumberGuessDemoScreen() {
+
+    normalFunction() // --> This is also a side effect 
+    
+    Column(
+        verticalArrangement = Arrangement.Center,
+        horizontalAlignment = Alignment.CenterHorizontally
+    ) {
+        
+    }
+}
+```
+
 
 
