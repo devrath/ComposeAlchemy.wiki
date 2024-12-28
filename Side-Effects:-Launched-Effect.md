@@ -1,3 +1,11 @@
+## `About Launched Effect`
+
+
+## `Practical Demo Sample-1`
+
+
+## `Practical Demo Sample-2`
+
 **Demo**
 <div align="center">
   <img src="https://github.com/devrath/ComposeAlchemy/assets/1456191/427617e2-c0af-4f1d-a419-9e7e09926deb" width="150" height="300">
