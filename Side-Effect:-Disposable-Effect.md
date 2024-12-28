@@ -1,3 +1,5 @@
+## `About Disposable Effect`
+
 * Disposable effect is a composable function that is executed when the composable function is first loaded/rendered and it gets disposed of when the composable is removed from the UI hierarchy.
 * This is useful when some clean-up operations need to be done when the composable is not in the UI hierarchy.
 * Example `listeners` and `animations`.
@@ -6,6 +8,13 @@
   * Starting and stopping animations
   * Bind and unbinding sensor resources such as Camera, LocationManager, etc
   * Managing database connections
+
+## `Disposable Effect: Example-1`
+* Observing the lifecycle changes in the composable
+
+
+## `Disposable Effect: Example-2`
+* Launching a Job and canceling in a composable 
 
 **Output**
 ```kotlin
