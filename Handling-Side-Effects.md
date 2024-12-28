@@ -9,6 +9,7 @@ Jetpack Compose is a modern toolkit for creating beautiful UI components. It use
 | [`What is a State?`](https://github.com/devrath/ComposeAlchemy/wiki/Handling-Side-Effects#what-is-a-state) | 
 | [`What is a Side-Effect?`](https://github.com/devrath/ComposeAlchemy/wiki/Handling-Side-Effects#what-is-a-side-effect) |
 | [`Benefits of using Side-Effect?`](https://github.com/devrath/ComposeAlchemy/wiki/Handling-Side-Effects#benefits-of-using-side-effect) |
+| [`SideEffect in simpler terms`]() |
 | [`Different side effects`](https://github.com/devrath/ComposeAlchemy/wiki/Handling-Side-Effects#different-side-effects) |
 
 </div>
@@ -48,6 +49,34 @@ Jetpack Compose is a modern toolkit for creating beautiful UI components. It use
   * Performing One-Time Initialization such as setting up a connection to a Bluetooth device
   * Loading data from a file
   * Initializing a library.
+
+
+## `SideEffect in simpler terms`
+* A Compose should be side-effect free, But what is even a side-effect ----> [`We can see an example here`](https://github.com/devrath/ComposeAlchemy/wiki/Compose-state-basics#consider-with-a-compose-state-with-side-effect) 
+* SideEffect in Jetpack compose is a `function call` which is `not a composable function` **but** `inside a composable function`.
+
+| `No side-effect ` | `There is Side-effect` |
+| ----------------- | ---------------------- |
+| <img width="589" alt="Screenshot 2024-12-28 at 10 08 31 AM" src="https://github.com/user-attachments/assets/efa31173-3925-4133-8ede-7254e0967012" /> | <img width="603" alt="Screenshot 2024-12-28 at 10 08 25 AM" src="https://github.com/user-attachments/assets/803b6787-a3b6-4142-8c70-aa2b6c22d9d1" /> |
+
+
+* Another example of a side effect 
+```kotlin
+@Composable
+fun NumberGuessDemoScreen() {
+
+    normalFunction() // --> This is also a side effect 
+    
+    Column(
+        verticalArrangement = Arrangement.Center,
+        horizontalAlignment = Alignment.CenterHorizontally
+    ) {
+        
+    }
+}
+```
+* If side effects occur in a compose, There are effect handlers to handle these effects. So they are called `effect handlers`.
+
 
 ## `Different side effects`
 
