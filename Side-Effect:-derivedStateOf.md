@@ -1,5 +1,6 @@
 ## `When to use derivedStateOf`
-* This state is used when we want to increase the performance of composables 🏃‍♀️ by updating the UI only when necessary which saves the number of re-composition counts
+* This state is used when we want to increase the performance of composables 🏃‍♀️ by updating the UI only when necessary which saves the number of re-composition counts.
+* Example only when a certain condition is met, we do the re-composition, Thus increasing the performance.
 
 
 ### `How normal state updation happens`
