@@ -1,4 +1,6 @@
-* Side effects are operations that are not directly related to the rendering of UI elements but may have an impact on the application state
+* Side effects are operations that are not directly related to the rendering of UI elements but may impact the application state.
+* Every time the parent enclosed composable is composed, the block's side-effect is triggered.
+* Very limited use case 
 
 **Demo**
 <div align="center">
@@ -7,7 +9,7 @@
 
 **Observation**
 * Note that the `side-effect` of a composable is triggered when its enclosed composable is composed. 
-* You can observe that when on click of a button we update the state, All other composables are re-composed but the button composable is not recomposed so the side-effect of the composable is not composed. 
+* You can observe that when we click a button, we update the state, All other composables are re-composed but the button composable is not recomposed, so the composable's side-effect is not composed. 
 * An interesting observation here is how the composition occurs top composable is composed then the children.
 * Also all the composables are composed and then the side-effect is triggered on the order of composition. 
 
