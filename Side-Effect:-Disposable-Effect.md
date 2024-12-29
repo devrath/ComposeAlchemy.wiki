@@ -11,7 +11,36 @@
 
 ## `Disposable Effect: Example-1`
 * Observing the lifecycle changes in the composable
+```kotlin
+@Composable
+fun TypeDisposableEffectDemo2Screen(modifier: Modifier = Modifier) {
 
+    val lifecycleOwner = LocalLifecycleOwner.current
+    val lifecycle = lifecycleOwner.lifecycle
+
+    DisposableEffect(lifecycle) {
+        // Create the observer
+        val observer = LifecycleEventObserver { source , event ->
+            when(event){
+                Lifecycle.Event.ON_CREATE -> println("ON_CREATE is invoked")
+                Lifecycle.Event.ON_START -> println("ON_START is invoked")
+                Lifecycle.Event.ON_RESUME -> println("ON_RESUME is invoked")
+                Lifecycle.Event.ON_PAUSE -> println("ON_PAUSE is invoked")
+                Lifecycle.Event.ON_STOP -> println("ON_STOP is invoked")
+                Lifecycle.Event.ON_DESTROY -> println("ON_DESTROY is invoked")
+                Lifecycle.Event.ON_ANY -> println("ON_ANY is invoked")
+            }
+        }
+        // Add the observer to lifecycle
+        lifecycle.addObserver(observer)
+
+        onDispose {
+            // Remove the observer from lifecycle
+            lifecycle.removeObserver(observer)
+        }
+    }
+}
+```
 
 ## `Disposable Effect: Example-2`
 * Launching a Job and canceling in a composable 
