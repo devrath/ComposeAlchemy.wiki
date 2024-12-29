@@ -88,5 +88,6 @@ fun NumberGuessDemoScreen() {
 | [`Launched Effect`](https://github.com/devrath/ComposeAlchemy/wiki/Side-Effects:-Launched-Effect) | 
 | [`Disposable Effect`](https://github.com/devrath/ComposeAlchemy/wiki/Side-Effect:-Disposable-Effect) |
 | [`RememberCoroutineScope`](https://github.com/devrath/ComposeAlchemy/wiki/Side-Effects:-RememberCoroutineScope) |
+| [`ProduceState`](https://github.com/devrath/ComposeAlchemy/wiki/Side-Effect:-Produce-State) |
 
 </div>
