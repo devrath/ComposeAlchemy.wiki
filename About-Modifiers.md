@@ -11,3 +11,14 @@
 * The padding for a `composable` decreases the space available for child composables.
 
 ## `Window Insets`
+* Window insets in Android refer to the areas of the screen that are occupied by system UI elements such as the status bar, navigation bar, and any other system decorations (like cutouts or notches). They are essential for ensuring that your app's UI doesn't overlap or get obscured by these system elements, especially in full-screen or immersive modes.
+* Window insets provide a way to control the padding areas needed on all the screen corners.
+```kotlin
+                    WindowInsetsDemo(
+                        modifier = Modifier
+                            .statusBarsPadding()
+                            .navigationBarsPadding()
+                            .safeGesturesPadding()
+                            .safeDrawingPadding()
+                    )
+```
