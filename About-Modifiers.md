@@ -6,3 +6,8 @@
   * Some `composables` have properties that are specific to that composable like a `Text` having a font. 
   * But some properties are universal to all the composables like `adding background`, `adding on-click`, etc.
   * So these universal properties can be applied to any composable using a builder pattern and applied instead of adding all of them all the time. This is the reason the modifiers exist. 
+
+## `Spacings`
+* The padding for a `composable` decreases the space available for child composables.
+
+## `Window Insets`
